@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業の届出 文例ジェネレーター — もちラボ</title>
+<meta name="description" content="副業・兼業の届出に書く6項目の記入例と、上司への伝え方文例（口頭・メール・チャット）を、あなたの計画に合わせて組み立てる実務ツール。入力はブラウザ内だけで処理され、どこにも送られません。">
+<meta property="og:title" content="副業の届出 文例ジェネレーター — もちラボ">
+<meta property="og:description" content="届出の6項目の記入例と、伝え方の文例を自動で組み立てます。条件を付けられたときの返し、提出前チェックリスト付き。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;max-width:720px;margin:0 auto;padding:24px 16px 64px;color:#222;line-height:1.7}
+h1{font-size:1.4rem;line-height:1.5} h2{font-size:1.1rem;margin-top:2rem;border-bottom:2px solid #2e7d5b;padding-bottom:4px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:1rem;box-sizing:border-box}
+textarea{resize:none;overflow:hidden;line-height:1.6;field-sizing:content}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:#2e7d5b;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;cursor:pointer;margin-top:18px}
+button.copy{background:#fff;color:#2e7d5b;border:1px solid #2e7d5b;padding:6px 12px;font-size:.85rem;margin:8px 0 0}
+pre{white-space:pre-wrap;background:#f4f6f3;border-radius:8px;padding:14px;font-size:.95rem}
+.note{font-size:.85rem;color:#555}.warn{background:#fff8e1;border:1px solid #e6c200;border-radius:8px;padding:12px;font-size:.9rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>副業の届出 文例ジェネレーター</h1>
+<p class="note">もちラボ試作 v0.1 — 入力はブラウザ内だけで処理され、どこにも送られません。会社の様式がある場合はそちらが優先です。これは正規の手続きを通すための実務ツールで、会社に内緒で進める方法ではありません。</p>
+
+<h2>1. あなたの計画を入れる</h2>
+<label>制度の型（わからなければ「まだ確認中」）</label>
+<select id="type">
+<option value="A">A：原則自由・届出のみ</option>
+<option value="B" selected>B：条件付き許可</option>
+<option value="C">C：例外的許可（個別判断）</option>
+<option value="D">D：非雇用型のみ許可</option>
+<option value="U">まだ確認中</option>
+</select>
+<label>副業の内容（成果物の名前で書く）</label>
+<textarea id="work" rows="1">月次レポートの作成支援</textarea>
+<label>契約形態</label>
+<select id="form"><option>業務委託</option><option>請負</option><option>雇用（アルバイト等）</option></select>
+<div class="row">
+<div><label>週あたりの時間</label><textarea id="hours" rows="1">週4時間まで</textarea></div>
+<div><label>行う時間帯</label><textarea id="when" rows="1">土曜日の日中のみ</textarea></div>
+</div>
+<label>期間</label>
+<textarea id="period" rows="1">来月1日から開始。当面は単発案件のみ</textarea>
+<label>本業への配慮（自分で決めた運用ルール）</label>
+<textarea id="care" rows="1">繁忙期である月末月初は行わない。支障が出る兆候があれば直ちに上司へ報告し、縮小または中止する</textarea>
+
+<h2>2. 伝え方の場面を選ぶ</h2>
+<label>場面</label>
+<select id="scene">
+<option value="talk">口頭で相談するとき</option>
+<option value="mail" selected>メールで相談・報告するとき</option>
+<option value="chat">チャットで短く切り出すとき</option>
+</select>
+<label>条件を付けられたときの想定（任意）</label>
+<select id="condition">
+<option value="">なし／まだ言われていない</option>
+<option value="time">時間の上限を指定された</option>
+<option value="report">報告義務を付けられた</option>
+<option value="trial">試行期間を付けられた</option>
+<option value="exclude">特定の相手先・業種を除外された</option>
+</select>
+
+<button id="gen">文例を作る</button>
+
+<div id="out" class="hidden">
+<h2>届出に書く6項目（記入例）</h2>
+<pre id="form6"></pre>
+<button class="copy" data-t="form6">コピーする</button>
+
+<h2>伝え方の文例</h2>
+<pre id="msg"></pre>
+<button class="copy" data-t="msg">コピーする</button>
+
+<h2 id="condH" class="hidden">条件を付けられたときの返し</h2>
+<pre id="cond" class="hidden"></pre>
+<button class="copy hidden" id="condBtn" data-t="cond">コピーする</button>
+
+<h2>提出前チェックリスト</h2>
+<pre id="check">□ 自社の制度の型を確認した
+□ 就業規則の該当条文と、社内規程の様式・提出先を確認した
+□ 書く項目の5点（内容、形態、時間、期間、競業に当たらないこと）がそろっている
+□ 従事時間が、本業と通算しても無理のない範囲になっている
+□ 相手先との契約形態が、制度で認められた形態と一致している
+□ 開始予定日が、手続き完了より後になっている
+□ 相談の最初の一言を用意した
+□ 提出した書類と受理の証拠を手元に残す方法を決めた</pre>
+<p class="warn">使うときのコツ：収入の見込みや単価は、聞かれるまで自分から言わないこと。金額の話が中心になると「本業より副業が大事なのか」と受け止められやすくなります。聞かれたら正直に答えれば十分です。守れない条件を書かないこと。条件違反は制度利用自体を取り消される理由になります。</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// 入力欄は文字量に合わせて下方向へ自動で広がる（折り返し対応）
+const autoGrow=el=>{el.style.height="auto";el.style.height=el.scrollHeight+"px";};
+document.querySelectorAll("textarea").forEach(el=>{
+el.addEventListener("input",()=>autoGrow(el));
+autoGrow(el);
+});
+const typeSteps={
+A:"届出の提出 → 受理の確認 → 開始（受理された証拠は手元に残す）",
+B:"規程の条件を一覧に抜き出し、自分の計画が満たしているか照合してから申請。照合結果を申請書の備考に書くと審査が早い",
+C:"上司への事前相談 → 申請書の提出 → 必要に応じて面談。相談の段階で仕事内容と時間を具体的に示す",
+D:"案件を受ける前に、契約形態が「業務委託」になっているか必ず確認。相手先が雇用契約しか用意していない案件は受けられない",
+U:"まず就業規則を開いて、自分の会社が4つの型のどれかを確認する（原則自由／条件付き許可／例外的許可／非雇用型のみ）"};
+const condText={
+time:"「その範囲で運用します」とまず受け入れるのが基本です。計画が上限内に収まるなら、その範囲で運用すると答えてください。収まらない場合だけ、根拠を示して再相談します。",
+report:"負担が小さいものは受け入れるほうが早いです。様式がなければ「月1回、時間と内容だけをメールで報告します」と自分から提案すると決着が早くなります。",
+trial:"むしろ好条件と捉えてください。期間中の実績が、次の更新や拡大の根拠になります。",
+exclude:"競業の線引きは会社の正当な関心事です。範囲を文書で残してもらうと、後で解釈がずれる事故を防げます。"};
+$("gen").onclick=()=>{
+const t=$("type").value, work=$("work").value.trim()||"（仕事内容）",
+form=$("form").value, hours=$("hours").value.trim(),
+when=$("when").value.trim(), period=$("period").value.trim(),
+care=$("care").value.trim(), scene=$("scene").value, cond=$("condition").value;
+$("form6").textContent=
+`1. 副業の内容：${work}を行う
+2. 契約形態：${form}（個人として契約）
+3. 従事する時間：${hours}。${when}。平日の夜間は行わない
+4. 期間：${period}
+5. 競業・利益相反について：勤務先の顧客・取引先とは契約しない。勤務先の情報、資料、顧客リストは一切使用しない。勤務先と同業種の企業からの依頼は受けない
+6. 本業への配慮：${care}
+
+${typeSteps[t]}`;
+const base=`副業の件で相談させてください。制度を確認したところ、当社は条件付きで認められていると理解しています。${form}で、${when}に${hours}ほど、${work}を考えています。${care}申請の進め方を教えてもらえますか。`;
+$("msg").textContent = scene==="talk"? "「"+base+"」"
+: scene==="mail"? "件名：副業制度の利用相談について\n\nお疲れさまです。副業・兼業制度の利用についてご相談です。\n就業規則を確認し、当社の制度では事前の申請が必要と理解しました。\n内容は"+form+"での"+work+"、従事時間は"+when+"に"+hours+"程度を想定しています。\n申請書の様式と提出先をご教示いただけますでしょうか。"
+: "副業制度の利用について相談したいことがあります。15分ほどお時間いただけますか。制度の手続き確認が目的です。";
+const hasCond=!!cond;
+$("condH").classList.toggle("hidden",!hasCond);
+$("cond").classList.toggle("hidden",!hasCond);
+$("condBtn").classList.toggle("hidden",!hasCond);
+if(hasCond) $("cond").textContent=condText[cond];
+$("out").classList.remove("hidden");
+$("out").scrollIntoView({behavior:"smooth"});
+};
+document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
+try{await navigator.clipboard.writeText($(b.dataset.t).textContent);b.textContent="コピーしました";setTimeout(()=>b.textContent="コピーする",1500);}
+catch(e){b.textContent="コピーできませんでした（手動で選択してください）";}
+});
+</script>
+</body>
+</html>
