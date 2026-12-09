@@ -95,6 +95,51 @@ pre{white-space:pre-wrap;background:#f4f6f3;border-radius:8px;padding:14px;font-
 <p class="warn">使うときのコツ：収入の見込みや単価は、聞かれるまで自分から言わないこと。金額の話が中心になると「本業より副業が大事なのか」と受け止められやすくなります。聞かれたら正直に答えれば十分です。守れない条件を書かないこと。条件違反は制度利用自体を取り消される理由になります。</p>
 </div>
 
+<h2>3. 申請書のひな形で出力する</h2>
+<p class="note">会社に様式がない場合は、この正式な書式（副業許可申請書）で作れます。追加の項目を入れると、下に申請書が組み上がります。Wordファイルでダウンロードするか、印刷画面からPDFで保存できます。</p>
+<label>会社名</label>
+<textarea id="coName" rows="1">〇〇株式会社</textarea>
+<div class="row">
+<div><label>宛先の肩書</label><select id="destTitle"><option>代表取締役</option><option>人事部長</option><option>所属長</option></select></div>
+<div><label>宛先の氏名</label><textarea id="destName" rows="1">〇〇 〇〇</textarea></div>
+</div>
+<div class="row">
+<div><label>所属部署</label><textarea id="dept" rows="1">〇〇部〇〇課</textarea></div>
+<div><label>社員番号</label><textarea id="empNo" rows="1">〇〇〇〇</textarea></div>
+</div>
+<div class="row">
+<div><label>あなたの氏名</label><textarea id="empName" rows="1">〇〇 〇〇</textarea></div>
+<div><label>申請日</label><textarea id="appDate" rows="1">202X年〇〇月〇〇日</textarea></div>
+</div>
+<label>就業規則の条文番号</label>
+<textarea id="ruleNo" rows="1">第〇条</textarea>
+<label>副業先の名称</label>
+<textarea id="clientName" rows="1">株式会社〇〇（個人事業として行う場合は「個人事業・業務委託」）</textarea>
+<label>副業先の所在地</label>
+<textarea id="clientAddr" rows="1">東京都〇〇区〇〇</textarea>
+<label>副業先の事業内容</label>
+<textarea id="clientBiz" rows="1">〇〇の企画・運営</textarea>
+<label>期間（開始〜終了）</label>
+<textarea id="periodRange" rows="1">202X年〇〇月〇〇日 ～ 202X年〇〇月〇〇日</textarea>
+<label>稼働曜日・時間帯</label>
+<textarea id="workTime" rows="1">毎週土曜・日曜（10:00～15:00）</textarea>
+<label>月間予定稼働時間</label>
+<textarea id="monthHours" rows="1">月間約〇〇時間以内</textarea>
+<label>報酬予定額（様式に欄がある場合のみ）</label>
+<textarea id="reward" rows="1">月額 約〇〇円</textarea>
+<label>副業の目的・本業へのメリット</label>
+<textarea id="purpose" rows="1">社外での経験を通じて専門知識と情報発信力を高め、本業の業務に還元するため</textarea>
+
+<button id="genDoc">申請書を作る</button>
+
+<div id="docOut" class="hidden">
+<h2>副業許可申請書（ひな形）</h2>
+<div id="docPreview" style="border:1px solid #bbb;border-radius:8px;padding:20px;background:#fff"></div>
+<button class="copy" id="dlDoc">Wordファイルでダウンロード</button>
+<button class="copy" id="dlPdf">PDFで保存（印刷画面を開く）</button>
+<p class="note">会社の様式がある場合はそちらが優先です。このひな形は一般的な形式をもとにした参考例で、受理を保証するものではありません。</p>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 // 入力欄は文字量に合わせて下方向へ自動で広がる（折り返し対応）
@@ -140,7 +185,54 @@ if(hasCond) $("cond").textContent=condText[cond];
 $("out").classList.remove("hidden");
 $("out").scrollIntoView({behavior:"smooth"});
 };
-document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+const v=id=>$(id).value.trim();
+function buildDocHTML(){
+const form=v("form");
+const chk=t=>form===t?"■":"□";
+const empChk=form.startsWith("雇用")?"■":"□";
+const delChk=(form==="業務委託"||form==="請負")?"■":"□";
+return `<div style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif;line-height:2;color:#000">
+<p style="text-align:center;font-size:1.3rem;font-weight:700;letter-spacing:.3em">副業許可申請書</p>
+<p style="text-align:right">${esc(v("appDate"))}</p>
+<p>${esc(v("coName"))}<br>${esc(v("destTitle"))}　${esc(v("destName"))}　殿</p>
+<p style="text-align:right">所属部署：${esc(v("dept"))}<br>社員番号：${esc(v("empNo"))}<br>氏名：${esc(v("empName"))}</p>
+<p>貴社の就業規則${esc(v("ruleNo"))}に基づき、下記の通り副業（兼業）の許可を申請いたします。</p>
+<p style="text-align:center">記</p>
+<p>1. 副業先の名称・所在地<br>　・名称：${esc(v("clientName"))}<br>　・所在地：${esc(v("clientAddr"))}<br>　・事業内容：${esc(v("clientBiz"))}</p>
+<p>2. 契約形態<br>　${empChk} 雇用契約（パート・アルバイト等）<br>　${delChk} 業務委託契約・請負契約<br>　□ 個人事業（自営）<br>　□ その他</p>
+<p>3. 具体的な業務内容<br>　${esc(v("work"))}</p>
+<p>4. 期間および稼働時間<br>　・期間：${esc(v("periodRange"))}<br>　・稼働曜日・時間帯：${esc(v("workTime"))}<br>　・月間予定稼働時間：${esc(v("monthHours"))}<br>　・本業への配慮：${esc(v("care"))}</p>
+<p>5. 報酬予定額<br>　・${esc(v("reward"))}</p>
+<p>6. 副業の目的・本業へのメリット<br>　${esc(v("purpose"))}</p>
+<p>【誓約事項】<br>私は、副業を行うにあたり以下の事項を遵守することを誓約いたします。<br>1. 本業の職務専念義務を優先し、業務遂行や健康管理に支障をきたしません。<br>2. 貴社の営業秘密および個人情報を一切漏洩・利用いたしません。<br>3. 貴社と競合する業務、および貴社の信用・名誉を毀損する行為は行いません。<br>4. 申請内容に変更が生じた場合、または副業を終了した場合は速やかに報告いたします。<br>5. 確定申告等の税務手続きは、自身の責任において適切に行います。</p>
+<p style="text-align:right">以上</p>
+</div>`;
+}
+let docHTML="";
+$("genDoc").onclick=()=>{
+docHTML=buildDocHTML();
+$("docPreview").innerHTML=docHTML;
+$("docOut").classList.remove("hidden");
+$("docOut").scrollIntoView({behavior:"smooth"});
+};
+$("dlDoc").onclick=()=>{
+const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>副業許可申請書</title></head><body>${docHTML||buildDocHTML()}</body></html>`;
+const blob=new Blob(["\ufeff"+html],{type:"application/msword"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="副業許可申請書.doc";
+a.click();
+URL.revokeObjectURL(a.href);
+};
+$("dlPdf").onclick=()=>{
+const w=window.open("","_blank");
+w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>副業許可申請書</title></head><body>${docHTML||buildDocHTML()}</body></html>`);
+w.document.close();
+w.focus();
+w.print();
+};
+document.querySelectorAll(".copy[data-t]").forEach(b=>b.onclick=async()=>{
 try{await navigator.clipboard.writeText($(b.dataset.t).textContent);b.textContent="コピーしました";setTimeout(()=>b.textContent="コピーする",1500);}
 catch(e){b.textContent="コピーできませんでした（手動で選択してください）";}
 });
